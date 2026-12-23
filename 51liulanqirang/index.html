@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51浏览器_轻量手机浏览器推荐_高速省流浏览器</title>
+<meta name="description" content="51浏览器是一款轻量省流的高速手机浏览器，提供极速内核、广告拦截、隐私无痕与网页压缩等能力，让移动上网更快更省心。">
+<meta name="keywords" content="51浏览器,轻量手机浏览器,高速浏览器,省流浏览器,无痕浏览">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#0f4fbf;
+  --accent:#12b8a6;
+  --ink:#1a2233;
+  --ink-soft:#4a5568;
+  --line:#e3e8f0;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(24,52,110,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,1.6vw,1.02rem);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{margin:0;padding:0;list-style:none}
+button{font-family:inherit;cursor:pointer}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.25rem;color:var(--ink);letter-spacing:.5px}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;font-size:.95rem;font-weight:800;
+}
+.logo:hover{text-decoration:none}
+.nav{margin-left:auto}
+.nav-list{display:flex;gap:.35rem;flex-wrap:wrap}
+.nav-list a{
+  display:block;padding:.45rem .8rem;border-radius:999px;color:var(--ink-soft);
+  font-size:.93rem;font-weight:600;transition:background .2s,color .2s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:#eaf1fe;color:var(--brand-dark);text-decoration:none;outline:none}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .8rem;font-size:.9rem;font-weight:700;
+}
+.nav-toggle:focus-visible{outline:3px solid #9dc2ff}
+
+/* hero */
+.hero{
+  background:linear-gradient(150deg,#e9f1ff 0%,#f5f8fc 45%,#e7fbf7 100%);
+  padding:clamp(2.2rem,6vw,4.4rem) 0 clamp(2rem,5vw,3.4rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.hero h1{font-size:clamp(1.75rem,4.6vw,2.7rem);line-height:1.3;margin:.2rem 0 1rem}
+.hero h1 span{color:var(--brand)}
+.eyebrow{
+  display:inline-block;font-size:.82rem;font-weight:700;color:var(--brand-dark);
+  background:#dbe8ff;padding:.25rem .8rem;border-radius:999px;letter-spacing:.5px;
+}
+.hero p.lead{color:var(--ink-soft);font-size:clamp(1rem,2vw,1.1rem);margin:0 0 1.5rem;max-width:56ch}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border-radius:12px;padding:.75rem 1.4rem;
+  font-weight:700;font-size:.96rem;border:1.5px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(31,111,235,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:#c7dbfb}
+.btn-ghost:hover{background:#f0f6ff;transform:translateY(-2px);text-decoration:none}
+.btn:focus-visible{outline:3px solid #9dc2ff;outline-offset:2px}
+.hero-stats{display:flex;gap:1.8rem;flex-wrap:wrap;padding-top:1rem;border-top:1px dashed #c9d7ee}
+.hero-stats div strong{display:block;font-size:1.35rem;color:var(--brand-dark)}
+.hero-stats div span{font-size:.85rem;color:var(--ink-soft)}
+.hero-figure{
+  border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(20,50,110,.18);
+  border:6px solid #fff;background:#fff;
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* sections */
+section{padding:clamp(2.4rem,6vw,4rem) 0}
+.section-head{max-width:70ch;margin-bottom:clamp(1.5rem,3vw,2.4rem)}
+.section-head h2{font-size:clamp(1.4rem,3.2vw,2rem);margin:.1rem 0 .7rem;line-height:1.35}
+.section-head p{color:var(--ink-soft);margin:0}
+.tag{
+  font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:1.6px;text-transform:uppercase;
+  display:block;margin-bottom:.2rem;
+}
+
+/* feature grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:0 16px 36px rgba(24,52,110,.14);border-color:#c3d8fb}
+.card h3{margin:.2rem 0 .6rem;font-size:1.12rem}
+.card p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.card .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;
+  background:#eaf1fe;color:var(--brand-dark);margin-bottom:.8rem;
+}
+.card-meta{margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.pill{
+  font-size:.75rem;padding:.16rem .6rem;border-radius:999px;background:#eef3fb;color:var(--ink-soft);font-weight:600;
+}
+
+/* performance */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.4rem,3.5vw,2.6rem);align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);aspect-ratio:16/11;object-fit:cover}
+.check-list li{
+  padding-left:1.7rem;position:relative;margin-bottom:.65rem;color:var(--ink-soft);
+}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;color:#fff;background:var(--accent);
+  width:1.15rem;height:1.15rem;border-radius:50%;font-size:.75rem;display:grid;place-items:center;line-height:1.15rem;
+}
+.bar-list{margin-top:1.4rem}
+.bar-item{margin-bottom:1rem}
+.bar-item .label{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:.3rem;font-weight:600}
+.bar{height:9px;border-radius:99px;background:#e6edf8;overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--accent));width:0;transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+
+/* list / news */
+.toolbar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+.search-box{
+  flex:1 1 260px;display:flex;align-items:center;gap:.5rem;background:#fff;border:1.5px solid var(--line);
+  border-radius:12px;padding:.5rem .9rem;
+}
+.search-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px rgba(31,111,235,.12)}
+.search-box input{border:0;outline:0;flex:1;font-size:.95rem;background:transparent;color:var(--ink)}
+.filters{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.4rem 1rem;font-size:.86rem;font-weight:600;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:3px solid #9dc2ff;outline-offset:1px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.news-item:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(24,52,110,.14)}
+.news-item img{aspect-ratio:16/10;object-fit:cover}
+.news-body{padding:1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.news-body h3{margin:0;font-size:1.02rem;line-height:1.5}
+.news-body p{margin:0;color:var(--ink-soft);font-size:.9rem;flex:1}
+.news-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-top:.6rem;border-top:1px dashed var(--line);font-size:.82rem;color:var(--ink-soft)}
+.like-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .7rem;font-size:.8rem;
+  color:var(--ink-soft);font-weight:700;display:inline-flex;align-items:center;gap:.3rem;transition:all .18s;
+}
+.like-btn:hover{border-color:#f2b6b6;color:#d64545}
+.like-btn[aria-pressed="true"]{background:#fdecec;border-color:#f2b6b6;color:#d64545}
+.like-btn:focus-visible{outline:3px solid #9dc2ff}
+.empty-tip{
+  grid-column:1/-1;text-align:center;padding:2.4rem 1rem;color:var(--ink-soft);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* faq */
+.faq{max-width:860px;margin:0 auto}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;
+  padding:.9rem 1.1rem;box-shadow:0 3px 12px rgba(24,52,110,.05);
+}
+.faq details[open]{border-color:#c3d8fb;box-shadow:0 8px 22px rgba(24,52,110,.1)}
+.faq summary{
+  cursor:pointer;font-weight:700;font-size:1rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--brand);font-weight:800;transition:transform .2s}
+.faq details[open] summary::after{content:"－"}
+.faq summary:focus-visible{outline:3px solid #9dc2ff;outline-offset:3px;border-radius:8px}
+.faq p{margin:.8rem 0 0;color:var(--ink-soft);font-size:.95rem}
+
+/* download */
+.download{
+  background:linear-gradient(135deg,#123b86,#1f6feb 55%,#12b8a6);
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,5vw,3rem);display:grid;
+  grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;box-shadow:0 22px 50px rgba(20,50,110,.24);
+}
+.download h2{font-size:clamp(1.4rem,3vw,2rem);margin:.1rem 0 .8rem}
+.download p{color:#e2eeff;margin:0 0 1.4rem}
+.download .btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.download .btn-primary:hover{background:#eef5ff}
+.download .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.download .btn-ghost:hover{background:rgba(255,255,255,.14)}
+.phone-figure{border-radius:18px;overflow:hidden;border:5px solid rgba(255,255,255,.35)}
+.phone-figure img{aspect-ratio:3/4;object-fit:cover;width:100%}
+
+/* footer */
+.site-footer{background:#0f1d38;color:#c3d0e6;padding:clamp(2rem,5vw,3rem) 0 1.4rem;margin-top:clamp(2rem,5vw,3rem)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer p{font-size:.9rem;color:#9fb2d0;margin:0}
+.site-footer a{color:#c3d0e6;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.site-footer li{margin-bottom:.45rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8fa4c4;
+}
+.footer-note{font-size:.8rem;color:#8fa4c4;margin-top:.2rem}
+
+/* misc */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;z-index:70;width:44px;height:44px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 22px rgba(31,111,235,.35);
+  opacity:0;visibility:hidden;transform:translateY(12px);transition:all .25s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--brand-dark)}
+.to-top:focus-visible{outline:3px solid #9dc2ff}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);z-index:90;
+  background:#0f1d38;color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;visibility:hidden;transition:all .25s;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.copy-row{display:flex;gap:.6rem;flex-wrap:wrap;padding:1.2rem 0 0}
+.mini-btn{
+  border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:.5rem .95rem;
+  font-size:.86rem;font-weight:700;color:var(--ink-soft);transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.mini-btn[aria-pressed="true"]{background:#eaf1fe;border-color:#9dc2ff;color:var(--brand-dark)}
+.mini-btn:focus-visible{outline:3px solid #9dc2ff;outline-offset:1px}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3,.news-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+  .split,.download{grid-template-columns:1fr}
+  .phone-figure{max-width:340px;margin:0 auto}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 30px rgba(24,52,110,.12);display:none;padding:.6rem clamp(1rem,4vw,2rem);
+  }
+  .nav.open{display:block}
+  .nav-list{flex-direction:column;gap:.15rem}
+  .nav-list a{padding:.7rem .8rem;border-radius:10px}
+  .grid-3,.grid-2,.news-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+  .section-head{margin-bottom:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="51浏览器 首页">
+      <span class="logo-mark" aria-hidden="true">51</span>
+      <span>51浏览器</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#speed">提速方案</a></li>
+        <li><a href="#privacy">隐私保护</a></li>
+        <li><a href="#news">版本动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#download">立即下载</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">轻量 · 省流 · 高速</span>
+        <h1 id="heroTitle">51浏览器，让每一次移动上网都<span>轻盈又省流</span></h1>
+        <p class="lead">51浏览器是一款面向手机用户打造的轻量浏览器，专注网页秒开、流量压缩与隐私保护。它把复杂的内核调度、资源预加载与广告过滤放在后台，把清爽、稳定、跟手的浏览体验留给用户，日常查资料、看资讯、比价购物都更顺手。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">获取 51浏览器</a>
+          <a class="btn btn-ghost" href="#features">查看功能亮点</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>0.8 秒</strong><span>典型首页首屏加载</span></div>
+          <div><strong>约 40%</strong><span>网页流量压缩区间</span></div>
+          <div><strong>6 层</strong><span>内置隐私防护策略</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=70" alt="用户手持手机使用51浏览器浏览轻量网页" loading="eager" width="900" height="675">
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">核心功能</span>
+        <h2 id="featuresTitle">51浏览器把手机上最耗时的环节做了减法</h2>
+        <p>一款轻量手机浏览器是否好用，关键不在功能堆叠，而在打开网页的第一秒。51浏览器围绕渲染、网络与内存三条链路做了系统性优化，让高速浏览器体验在千元机与旗舰机上都能稳定复现。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">⚡</div>
+          <h3>极速内核与预加载</h3>
+          <p>51浏览器采用双引擎调度策略，页面点击瞬间即启动外壳预热与域名预解析，减少 DNS 往返与首包等待。多标签场景下，后台标签自动降频，前台页面获得更多线程资源，滑动与缩放更跟手。</p>
+          <div class="card-meta"><span class="pill">首屏更快</span><span class="pill">多标签管理</span></div>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🛡</div>
+          <h3>广告与弹窗过滤</h3>
+          <p>内置可更新的规则库，自动拦截悬浮广告、诱导下载按钮与跳转弹窗。页面更干净，误触更少，加载体积同步下降，这也是省流浏览器在弱网环境里依然流畅的重要原因。</p>
+          <div class="card-meta"><span class="pill">规则可更新</span><span class="pill">误触更少</span></div>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📉</div>
+          <h3>流量压缩与省流</h3>
+          <p>51浏览器对图片与文本启用智能压缩通道，可按需选择画质档位，在不明显影响观感的前提下节省流量。外出、通勤或流量紧张时，省流模式能显著降低单页消耗。</p>
+          <div class="card-meta"><span class="pill">画质分档</span><span class="pill">弱网友好</span></div>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🚀</div>
+          <h3>无痕浏览模式</h3>
+          <p>无痕模式下不记录历史、不保留表单内容，退出即清理本地缓存，适合查询敏感信息或临时公共设备使用。无痕浏览与日常数据分区管理，互不干扰。</p>
+          <div class="card-meta"><span class="pill">退出即清理</span><span class="pill">数据分区</span></div>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🔍</div>
+          <h3>搜索与地址栏合一</h3>
+          <p>地址栏同时承担网址输入与关键词搜索，支持手势下滑快速唤出，识别网址自动补全。常用站点直达卡片让访问固定在首页，减少重复输入的成本。</p>
+          <div class="card-meta"><span class="pill">手势交互</span><span class="pill">快捷直达</span></div>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🎨</div>
+          <h3>阅读模式与夜间护眼</h3>
+          <p>长文章自动识别正文区域，去除侧栏与图床干扰，重新排版为舒适行距；夜间模式降低蓝光占比并同步调暗图片，长时间阅读不易疲劳。</p>
+          <div class="card-meta"><span class="pill">正文提取</span><span class="pill">护眼配色</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="speed" aria-labelledby="speedTitle">
+    <div class="wrap split">
+      <div>
+        <span class="tag">提速方案</span>
+        <h2 id="speedTitle">高速浏览器体验来自四个可验证的细节</h2>
+        <p>很多用户反馈手机上网变慢，问题往往集中在资源请求过多、脚本阻塞渲染与内存回收滞后。51浏览器在版本迭代中持续优化这四处，并在实测中给出可对照的数据。</p>
+        <ul class="check-list">
+          <li>资源预连接：对点击率较高的链接提前建立连接，缩短后续请求链路。</li>
+          <li>脚本延迟执行：非关键脚本延后至首屏之后，避免阻塞主线程渲染。</li>
+          <li>图片按屏加载：滚动到可视区域再加载图片，减少无效流量与内存占用。</li>
+          <li>内存及时回收：页面切换后立即释放渲染层，避免长时间使用后的卡顿。</li>
+        </ul>
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="label"><span>首屏渲染完成</span><span data-value="0.82">0.82 秒</span></div>
+            <div class="bar"><i data-width="82"></i></div>
+          </div>
+          <div class="bar-item">
+            <div class="label"><span>流量压缩比例</span><span data-value="0.4">约 40%</span></div>
+            <div class="bar"><i data-width="40"></i></div>
+          </div>
+          <div class="bar-item">
+            <div class="label"><span>长时浏览内存占用</span><span data-value="0.28">较低</span></div>
+            <div class="bar"><i data-width="28"></i></div>
+          </div>
+        </div>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?auto=format&fit=crop&w=900&q=70" alt="51浏览器高速加载网页时的进度与性能数据界面" loading="lazy" width="900" height="619">
+      </figure>
+    </div>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacyTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">隐私保护</span>
+        <h2 id="privacyTitle">轻量手机浏览器同样可以认真对待隐私</h2>
+        <p>51浏览器把隐私保护拆成可开关的独立模块，用户可以根据使用场景自行决定开启范围。所有开关均以本地明文呈现，不隐藏默认策略，不强行捆绑无关权限。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="ico" aria-hidden="true">📵</div>
+          <h3>跟踪请求拦截</h3>
+          <p>识别第三方统计与跨站跟踪脚本并予以阻断，减少页面在后台产生的无效连接，同时降低被画像的概率。拦截结果可在设置页按域名查看，便于排查误拦。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🧹</div>
+          <h3>退出清理与数据导出</h3>
+          <p>51浏览器支持一键清理缓存、Cookie 与站点数据，也可导出书签与书签备份文件。数据保存在本机，清理操作不可恢复，界面会明确提示影响范围。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🔐</div>
+          <h3>权限最小化与 HTTPS 优先</h3>
+          <p>默认不索取通讯录与短信权限，摄像头与定位仅在用户主动调用时请求。访问站点优先走加密连接，对证书异常的页面给出醒目提示。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📋</div>
+          <h3>反中间人下载保护</h3>
+          <p>下载任务在写入前做来源与类型校验，可疑安装包会二次确认。无痕浏览期间不保存下载记录，公共设备使用后不留痕迹。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">版本动态</span>
+        <h2 id="newsTitle">51浏览器近期功能更新与使用笔记</h2>
+        <p>这里汇总 51浏览器近期的版本更新、功能解析与场景化使用心得，可按标签筛选或直接搜索关键词定位内容。</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box" for="newsSearch">
+          <span aria-hidden="true">🔎</span>
+          <input id="newsSearch" type="search" placeholder="搜索版本动态，例如：省流、无痕、阅读模式" aria-label="搜索版本动态">
+        </label>
+        <div class="filters" role="group" aria-label="标签筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="性能" aria-pressed="false">性能</button>
+          <button class="chip" data-filter="省流" aria-pressed="false">省流</button>
+          <button class="chip" data-filter="隐私" aria-pressed="false">隐私</button>
+          <button class="chip" data-filter="场景" aria-pressed="false">场景</button>
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+        <article class="news-item" data-tags="性能 省流" data-title="快速内核调度与预加载策略解析">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=700&q=70" alt="51浏览器内核调度与预加载策略的性能测试记录" loading="lazy" width="700" height="438">
+          <div class="news-body">
+            <h3>快速内核调度与预加载策略解析</h3>
+            <p>新版将预连接粒度细化到二级域名，并对点击率低的链接降低预热优先级，避免无效连接挤占带宽，夜间弱网环境下首屏时间下降明显。</p>
+            <div class="news-foot">
+              <span>2026-11-26 · 性能</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-likes="128"><span aria-hidden="true">👍</span><b>128</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-tags="省流" data-title="省流模式的三档画质怎么选">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=70" alt="用户在手机上对比51浏览器省流模式的图像压缩画质" loading="lazy" width="700" height="438">
+          <div class="news-body">
+            <h3>省流模式的三档画质怎么选</h3>
+            <p>标准档适合资讯阅读，均衡档兼顾图文清晰，极限档优先保障文字可读。外出导航和查资料时，均衡档在流量与观感之间更平衡。</p>
+            <div class="news-foot">
+              <span>2026-11-18 · 省流</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-likes="96"><span aria-hidden="true">👍</span><b>96</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-tags="隐私" data-title="无痕浏览与站点数据分区更新">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=700&q=70" alt="51浏览器无痕浏览模式下的隐私数据隔离示意" loading="lazy" width="700" height="438">
+          <div class="news-body">
+            <h3>无痕浏览与站点数据分区更新</h3>
+            <p>无痕窗口与日常窗口的缓存目录完全隔离，退出时按分区清理，不再影响已登录站点的会话，公共设备使用场景更安心。</p>
+            <div class="news-foot">
+              <span>2026-11-09 · 隐私</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-likes="74"><span aria-hidden="true">👍</span><b>74</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-tags="场景 性能" data-title="通勤碎片时间的高效浏览方案">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=70" alt="地铁通勤中使用51浏览器快速查看资讯页面" loading="lazy" width="700" height="438">
+          <div class="news-body">
+            <h3>通勤碎片时间的高效浏览方案</h3>
+            <p>常用站点直达卡片与阅读模式配合，可以在地铁信号波动时先缓存正文再离线阅读，减少反复刷新带来的等待。</p>
+            <div class="news-foot">
+              <span>2026-10-29 · 场景</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-likes="58"><span aria-hidden="true">👍</span><b>58</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-tags="性能" data-title="多标签内存回收的实测对比">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=70" alt="在多标签浏览场景下测试51浏览器的内存占用表现" loading="lazy" width="700" height="438">
+          <div class="news-body">
+            <h3>多标签内存回收的实测对比</h3>
+            <p>同时开启八个页面并轮换访问，连续使用一小时后前台切换延迟保持在稳定区间，后台标签的内存回收更及时。</p>
+            <div class="news-foot">
+              <span>2026-10-20 · 性能</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-likes="63"><span aria-hidden="true">👍</span><b>63</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-tags="隐私 场景" data-title="公共电脑临时上网的注意事项">
+          <img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=700&q=70" alt="使用51浏览器在共享设备上进行临时查询后清理数据" loading="lazy" width="700" height="438">
+          <div class="news-body">
+            <h3>公共电脑临时上网的注意事项</h3>
+            <p>建议先开启无痕浏览，再关闭密码自动填充；离开前确认下载目录与表单数据已清理，避免账号信息被下一位使用者看到。</p>
+            <div class="news-foot">
+              <span>2026-10-11 · 隐私</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-likes="41"><span aria-hidden="true">👍</span><b>41</b></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="copy-row">
+        <button class="mini-btn" id="copyLink" type="button">复制本页链接</button>
+        <button class="mini-btn" id="favBtn" type="button" aria-pressed="false">收藏 51浏览器</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <span class="tag">常见问题</span>
+        <h2 id="faqTitle">关于 51浏览器的常见疑问</h2>
+        <p>以下问题来自日常咨询中最集中的场景，涵盖省流、无痕浏览与资源占用。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>51浏览器会额外增加多少内存占用？</summary>
+          <p>在常规多标签使用场景下，51浏览器把非活动标签的渲染层置于低优先级并回收闲置资源，长时浏览时内存曲线相对平稳。若同时开启多个大型图片站点，建议关闭不用的标签以进一步降低占用。</p>
+        </details>
+        <details>
+          <summary>省流模式会不会明显影响图片清晰度？</summary>
+          <p>省流模式提供多档画质选择。标准档对图片压缩幅度较大，适合资讯阅读；均衡档兼顾清晰度与流量；极限档优先保证文字可读。欣赏图片或查看商品细节时，可临时切换到均衡档。</p>
+        </details>
+        <details>
+          <summary>无痕浏览能隐藏我的网络地址吗？</summary>
+          <p>无痕浏览主要作用是不保存本地历史、表单与缓存数据，并不改变网络访问本身的记录方式。若需要更严格的匿名，请配合可信网络环境并避免登录个人账号。</p>
+        </details>
+        <details>
+          <summary>广告过滤出现误拦怎么办？</summary>
+          <p>可在站点设置中临时关闭当前域名的过滤规则，或将该站点加入白名单。规则库更新后，白名单设置会继续保留，不会因为更新被重置。</p>
+        </details>
+        <details>
+          <summary>51浏览器支持书签同步吗？</summary>
+          <p>51浏览器的书签可导出为备份文件，便于在设备间迁移。同步功能以用户主动登录为前提，不登录时不进行任何云端上传。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" aria-labelledby="downloadTitle">
+    <div class="wrap">
+      <div class="download">
+        <div>
+          <h2 id="downloadTitle">下载 51浏览器，体验更轻的上网方式</h2>
+          <p>体积控制得当、启动迅速、省流与隐私开关一目了然。无论你关注的是高速浏览器体验，还是轻量手机浏览器的低负担，51浏览器都提供了清晰的默认设置与足够的自定义空间。</p>
+          <div class="hero-actions" style="margin-bottom:0">
+            <a class="btn btn-primary" href="#top">立即获取</a>
+            <a class="btn btn-ghost" href="#faq">查看使用帮助</a>
+          </div>
+        </div>
+        <figure class="phone-figure">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=70" alt="手机屏幕上展示51浏览器的主页与快捷入口" loading="lazy" width="600" height="800">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>51浏览器</h3>
+        <p>面向移动用户的轻量浏览器，主打高速加载、流量压缩与隐私保护，让日常查资料与浏览资讯更省心。</p>
+        <p class="footer-note">页面内容用于产品功能说明与使用参考。</p>
+      </div>
+      <div>
+        <h3>功能</h3>
+        <ul>
+          <li><a href="#features">极速内核</a></li>
+          <li><a href="#features">广告过滤</a></li>
+          <li><a href="#speed">省流压缩</a></li>
+          <li><a href="#privacy">无痕浏览</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>指南</h3>
+        <ul>
+          <li><a href="#news">版本动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#download">下载入口</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词</h3>
+        <ul>
+          <li>轻量手机浏览器</li>
+          <li>高速浏览器</li>
+          <li>省流浏览器</li>
+          <li>无痕浏览</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 51浏览器 · 轻量上网工具</span>
+      <span>最后更新：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://example.com/51-browser#website",
+      "name":"51浏览器",
+      "url":"https://example.com/51-browser",
+      "inLanguage":"zh-CN",
+      "description":"51浏览器是一款轻量省流的高速手机浏览器，提供极速内核、广告拦截、隐私无痕与网页压缩等能力。"
+    },
+    {
+      "@type":"Brand",
+      "@id":"https://example.com/51-browser#brand",
+      "name":"51浏览器",
+      "description":"轻量手机浏览器品牌，专注高速加载、流量压缩与隐私保护。",
+      "slogan":"轻量 · 省流 · 高速"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"51浏览器会额外增加多少内存占用？","acceptedAnswer":{"@type":"Answer","text":"51浏览器将非活动标签置于低优先级并回收闲置资源，长时浏览时内存曲线相对平稳。"}},
+        {"@type":"Question","name":"省流模式会不会明显影响图片清晰度？","acceptedAnswer":{"@type":"Answer","text":"省流模式提供多档画质，均衡档在清晰度与流量之间更平衡。"}},
+        {"@type":"Question","name":"无痕浏览能隐藏我的网络地址吗？","acceptedAnswer":{"@type":"Answer","text":"无痕浏览不保存本地历史、表单与缓存，但不改变网络访问本身的记录方式。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起' : '菜单';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 新闻搜索 + 标签筛选 */
+  var searchInput = document.getElementById('newsSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('#newsGrid .news-item'));
+  var grid = document.getElementById('newsGrid');
+  var activeFilter = 'all';
+  var emptyTip = document.createElement('div');
+  emptyTip.className = 'empty-tip';
+  emptyTip.textContent = '没有找到匹配的内容，换一个关键词或标签试试。';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function(el){
+      var tags = el.getAttribute('data-tags') || '';
+      var title = (el.getAttribute('data-title') || '') + ' ' + el.textContent;
+      var matchTag = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
+      var matchQuery = !q || title.toLowerCase().indexOf(q) !== -1;
+      var show = matchTag && matchQuery;
+      el.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(visible === 0){
+      if(!emptyTip.parentNode) grid.appendChild(emptyTip);
+    } else if(emptyTip.parentNode){
+      emptyTip.parentNode.removeChild(emptyTip);
+    }
+  }
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeFilter = chip.getAttribute('data-filter');
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  Array.prototype.slice.call(document.querySelectorAll('.like-btn')).forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-likes'), 10) || 0;
+    var count = btn.querySelector('b');
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      if(on){
+        btn.setAttribute('aria-pressed','false');
+        count.textContent = base;
+        btn.style.transform = '';
+      } else {
+        btn.setAttribute('aria-pressed','true');
+        count.textContent = base + 1;
+        showToast('已点赞，感谢支持');
+      }
+    });
+  });
+
+  /* 收藏切换 */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.getAttribute('aria-pressed') === 'true';
+    favBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+    favBtn.textContent = on ? '收藏 51浏览器' : '已收藏 51浏览器';
+    showToast(on ? '已取消收藏' : '已加入收藏，随时回来看看');
+  });
+
+  /* 复制链接 */
+  var copyLink = document.getElementById('copyLink');
+  copyLink.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){
+      showToast('本页链接已复制');
+      copyLink.textContent = '链接已复制';
+      setTimeout(function(){ copyLink.textContent = '复制本页链接'; }, 2000);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+      done();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 进度条动画 */
+  var bars = Array.prototype.slice.call(document.querySelectorAll('.bar > i'));
+  function animateBars(){
+    bars.forEach(function(b){
+      b.style.width = (b.getAttribute('data-width') || 0) + '%';
+    });
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ animateBars(); io.disconnect(); }
+      });
+    }, {threshold:0.35});
+    var section = document.getElementById('speed');
+    if(section){ io.observe(section); }
+  } else {
+    animateBars();
+  }
+})();
+</script>
+</body>
+</html>
